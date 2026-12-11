@@ -80,7 +80,7 @@ const Cart = () => {
 
   // Thank you!`;
 
-  //     const phoneNumber = "919586966532";
+  //
 
   //     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
   //       message,

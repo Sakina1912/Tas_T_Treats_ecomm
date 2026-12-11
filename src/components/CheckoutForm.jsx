@@ -16,7 +16,7 @@ const CheckoutForm = ({ setShowForm }) => {
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: [e.target.value],
+      [e.target.name]: e.target.value,
     }));
   };
 
@@ -157,6 +157,8 @@ Thank you!`;
             <input
               id="phone"
               type="tel"
+              pattern="[0-9]{10}"
+              maxLength="10"
               name="phoneNumber"
               value={formData.phoneNumber}
               onChange={handleChange}
@@ -199,6 +201,8 @@ Thank you!`;
               id="pincode"
               type="number"
               name="pinCode"
+              pattern="[0-9]{6}"
+              maxLength="6"
               value={formData.pinCode}
               onChange={handleChange}
               required
