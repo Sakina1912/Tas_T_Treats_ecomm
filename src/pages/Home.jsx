@@ -1,19 +1,17 @@
-import React, { useState, useEffect } from "react";
 import HeroSection from "../components/HeroSection.jsx";
+import ProductModal from "../components/ProductModal.jsx";
 // import heroSlidesData from "../data/HeroData.js";
 import products from "../data/Products";
 import ProductCard from "../components/ProductCard.jsx";
+import { AnimatePresence } from "motion/react";
+import { useSearchParams } from "react-router-dom";
 
 const Home = () => {
-  //   const [heroSlide, setHeroSlide] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const productId = Number(searchParams.get("product"));
+  const selectedProduct = products.find((product) => product.id === productId);
 
-  //   useEffect(() => {
-  //     const interval = setInterval(() => {
-  //       setHeroSlide((prev) => (prev + 1) % heroSlidesData.length);
-  //     }, 5000);
-
-  //     return () => clearInterval(interval);
-  //   }, []);
+  const closeModal = () => setSearchParams({}, { replace: true });
   return (
     <div>
       <div>
@@ -31,6 +29,15 @@ const Home = () => {
           <ProductCard key={product.id} product={product} />
         ))}
       </section>
+      <AnimatePresence>
+        {selectedProduct && (
+          <ProductModal
+            key={selectedProduct.id}
+            product={selectedProduct}
+            onClose={closeModal}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

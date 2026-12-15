@@ -1,6 +1,7 @@
 import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext.jsx";
 import Toast from "./Toast.jsx";
+import { Link } from "react-router-dom";
 
 const ProductCard = ({ product }) => {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -29,20 +30,24 @@ const ProductCard = ({ product }) => {
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-      <figure className="m-0">
-        <img
-          className="aspect-square w-full object-cover"
-          src={product.img}
-          alt={product.name}
-        />
+      <Link to={`?product=${product.id}`} className="block">
+        <figure className="m-0">
+          <img
+            className="aspect-square w-full object-cover"
+            src={product.img}
+            alt={product.name}
+          />
 
-        <figcaption className="p-5 pb-0">
-          {/* <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand-rust">
+          <figcaption className="p-5 pb-0">
+            {/* <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand-rust">
             {product.category}
           </p> */}
-          <h2 className="text-xl font-bold text-brand-green">{product.name}</h2>
-        </figcaption>
-      </figure>
+            <h2 className="text-xl font-bold text-brand-green">
+              {product.name}
+            </h2>
+          </figcaption>
+        </figure>
+      </Link>
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <p className="text-sm leading-6 text-brand-muted">

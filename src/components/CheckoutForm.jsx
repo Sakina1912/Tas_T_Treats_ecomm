@@ -22,7 +22,6 @@ const CheckoutForm = ({ setShowForm }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("this is the customer form submit");
     setFormData(initialFormData);
     setShowForm(false);
     handleWhatsAppOrder();
@@ -56,7 +55,6 @@ Total: ₹${cartTotal}
 Thank you!`;
 
     const phoneNumber = import.meta.env.VITE_PHONENUMBER;
-    console.log(phoneNumber, "phone number");
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       message,
@@ -199,7 +197,8 @@ Thank you!`;
 
             <input
               id="pincode"
-              type="number"
+              type="text"
+              inputMode="numeric"
               name="pinCode"
               pattern="[0-9]{6}"
               maxLength="6"
