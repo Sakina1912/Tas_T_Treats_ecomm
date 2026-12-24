@@ -3,6 +3,7 @@ import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import CartCard from "../components/CartCard";
 import CheckoutForm from "../components/CheckoutForm";
+// import { CartContext } from "../context/CartContext.jsx";
 // const initialCartState = {
 //   items = [],
 // }
@@ -38,8 +39,9 @@ const Cart = () => {
   // }
   // const [state, dispatch] = useReducer(cartReducer, initialCartState);
   // const [cart, dispatch] = useReducer(cartReducer, []);
-  const { cart } = useContext(CartContext);
+  const { cart, clearCart } = useContext(CartContext);
   const [showForm, setShowForm] = useState(false);
+  // const { dispatch } = useContext(CartContext);
 
   // const [showToast,setShowToast] = useState(false)
 
@@ -89,25 +91,21 @@ const Cart = () => {
   //     window.open(whatsappUrl, "_blank");
   //   };
   return (
-    // <div>
-    //   <h1 className="mt-10">Your Cart</h1>
-
-    //   {cart.length === 0 ? (
-    //     <p>Your cart is empty.</p>
-    //   ) : (
-    //     <div>
-    //       {cart.map((item) => (
-    //         <CartCard key={`${item.id}-${item.size}`} item={item} />
-    //       ))}
-    //     </div>
-    //   )}
-    //   <button type="button">Checkout: </button>
-    // </div>
-
     <div className="min-h-screen bg-brand-cream px-6 py-10 text-brand-green">
-      <h1 className="mb-6 text-3xl font-bold">
-        Your Cart - ({totalItems} items)
-      </h1>
+      <div className="flex items-center justify-between">
+        <h1 className="mb-6 text-3xl font-bold">
+          Your Cart - ({totalItems} items)
+        </h1>
+        {cart.length > 0 && (
+          <button
+            type="button"
+            onClick={clearCart}
+            className="mb-6 cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-brand-muted underline underline-offset-4 transition hover:bg-brand-rust-tint hover:text-brand-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-rust"
+          >
+            Clear cart
+          </button>
+        )}
+      </div>
 
       {cart.length === 0 ? (
         <h2 className="text-brand-muted text-xl font-bold">

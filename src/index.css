@@ -70,3 +70,7 @@ body {
   background-color: var(--color-cream);
   color: var(--color-green);
 }
+
+html {
+  scrollbar-gutter: stable;
+}

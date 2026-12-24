@@ -2,29 +2,26 @@ import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext.jsx";
 import Toast from "./Toast.jsx";
 import { Link } from "react-router-dom";
+import ProductOptions from "./ProductOptions.jsx";
 
 const ProductCard = ({ product }) => {
-  const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
-  const { dispatch } = useContext(CartContext);
+  // const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
+  // const { addToCart } = useContext(CartContext);
 
   const [showToast, setShowToast] = useState(false);
 
-  const handleAddToCart = () => {
-    dispatch({
-      type: "ADD_ITEM",
-      payload: {
-        id: product.id,
-        name: product.name,
-        img: product.img,
-        size: selectedVariant.size,
-        price: selectedVariant.price,
-      },
-    });
-    // console.log(cart, "this is the cart");
+  // const handleAddToCart = () => {
+  //   addToCart(product, selectedVariant);
+  //   // console.log(cart, "this is the cart");
 
-    // alert(`${product.name} added to the cart!`);
+  //   // alert(`${product.name} added to the cart!`);
+  //   setShowToast(true);
+
+  //   setTimeout(() => setShowToast(false), 2500);
+  // };
+
+  const showAddedToast = () => {
     setShowToast(true);
-
     setTimeout(() => setShowToast(false), 2500);
   };
 
@@ -54,7 +51,7 @@ const ProductCard = ({ product }) => {
           {product.description}
         </p>
 
-        <div className="mt-auto" role="group" aria-label="Choose product size">
+        {/* <div className="mt-auto" role="group" aria-label="Choose product size">
           <p className="mb-2 text-sm font-semibold text-brand-green">
             Choose Quantity:
           </p>
@@ -79,9 +76,9 @@ const ProductCard = ({ product }) => {
               );
             })}
           </div>
-        </div>
+        </div> */}
 
-        <div className="flex items-center justify-between border-t border-brand-border pt-4">
+        {/* <div className="flex items-center justify-between border-t border-brand-border pt-4">
           <p className="text-xl font-bold text-brand-rust">
             ₹{selectedVariant.price}
           </p>
@@ -95,7 +92,8 @@ const ProductCard = ({ product }) => {
           >
             {product.inStock ? "Add to cart" : "Out of stock"}
           </button>
-        </div>
+        </div> */}
+        <ProductOptions product={product} onAdded={showAddedToast} />
       </div>
       {showToast && (
         <Toast

@@ -1,6 +1,8 @@
 import React from "react";
 import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext.jsx";
+import useEscapeKey from "../hooks/useEscapeKey.js";
+import useModal from "../hooks/useModal.js";
 
 const initialFormData = {
   name: "",
@@ -10,6 +12,13 @@ const initialFormData = {
 };
 
 const CheckoutForm = ({ setShowForm }) => {
+  //used to close the form when escape key is pressed
+  // useEscapeKey(() => setShowForm(false));
+
+  // const closeButtonRef = useModal(onClose);
+  //custom hook to handle escape key, lock scroll and focus on openb
+  const nameInputRef = useModal(() => setShowForm(false));
+
   const { cart, clearCart } = useContext(CartContext);
   const [formData, setFormData] = useState(initialFormData);
 
@@ -138,6 +147,7 @@ Thank you!`;
               value={formData.name}
               onChange={handleChange}
               required
+              ref={nameInputRef}
               placeholder="Enter your name"
               className="w-full rounded-lg border border-brand-border bg-brand-white px-4 py-3 text-brand-green outline-none transition placeholder:text-brand-muted/70 focus:border-brand-rust focus:ring-2 focus:ring-brand-rust/20"
             />

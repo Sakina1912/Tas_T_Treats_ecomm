@@ -66,11 +66,24 @@ export const CartProvider = ({ children }) => {
     dispatch({ type: "CLEAR_CART" });
   };
 
+  const addToCart = (product, variant) => {
+    dispatch({
+      type: "ADD_ITEM",
+      payload: {
+        id: product.id,
+        name: product.name,
+        img: product.img,
+        size: variant.size,
+        price: variant.price,
+      },
+    });
+  };
+
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
   return (
-    <CartContext.Provider value={{ cart, dispatch, clearCart }}>
+    <CartContext.Provider value={{ cart, dispatch, clearCart, addToCart }}>
       {children}
     </CartContext.Provider>
   );

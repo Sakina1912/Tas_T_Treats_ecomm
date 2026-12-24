@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import heroSlides from "../data/HeroData.js";
 
-const HeroSection = () => {
+const HeroSection = ({ scrollToProducts }) => {
   const [currSlide, setCurrSlide] = useState(0);
 
   useEffect(() => {
@@ -42,6 +42,7 @@ const HeroSection = () => {
           <button
             type="button"
             className="mt-6 rounded-full bg-brand-gold-deep px-6 py-3 font-semibold text-brand-cream transition hover:bg-brand-green-mid"
+            onClick={scrollToProducts}
           >
             {slideData.button}
           </button>
