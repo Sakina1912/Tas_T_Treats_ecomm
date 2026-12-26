@@ -53,7 +53,11 @@ const Home = () => {
       >
         Our Products
       </h2>
-      <div className="mb-8 flex flex-wrap justify-center gap-2 px-4">
+      <div
+        role="group"
+        aria-label="Filter by categories"
+        className="mb-8 flex flex-wrap justify-center gap-2 px-4"
+      >
         {categories.map((category) => {
           const isSelected = category === (selectedCategory ?? "All");
           return (
