@@ -58,8 +58,17 @@ function cartReducer(state, action) {
 export const CartProvider = ({ children }) => {
   const [cart, dispatch] = useReducer(cartReducer, [], () => {
     const savedCart = localStorage.getItem("cart");
-
-    return savedCart ? JSON.parse(savedCart) : [];
+    try {
+      const parsedCart = JSON.parse(savedCart);
+      if (Array.isArray(parsedCart)) {
+        return parsedCart;
+      } else {
+        return [];
+      }
+    } catch (error) {
+      console.error("Error parsing cart from localStorage:", error);
+      return [];
+    }
   });
 
   const clearCart = () => {

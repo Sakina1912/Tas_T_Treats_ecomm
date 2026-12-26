@@ -69,7 +69,11 @@ const CartCard = ({ item }) => {
 
       {/* Quantity */}
       <div className="flex items-center gap-3 text-brand-muted">
-        <button type="button" onClick={decreaseQuantity}>
+        <button
+          type="button"
+          aria-label="Decrease quantity"
+          onClick={decreaseQuantity}
+        >
           <CiCircleMinus className="h-8 w-8 cursor-pointer" />
         </button>
 
@@ -77,6 +81,7 @@ const CartCard = ({ item }) => {
 
         <button
           type="button"
+          aria-label="Increase quantity"
           //   className="hover:bg-brand-rust hover:text-brand-white"
           onClick={increaseQuantity}
         >
@@ -90,6 +95,7 @@ const CartCard = ({ item }) => {
       </p>
       <button
         type="button"
+        aria-label="Remove item"
         onClick={removeItem}
         className="text-brand-muted hover:text-brand-rust"
       >

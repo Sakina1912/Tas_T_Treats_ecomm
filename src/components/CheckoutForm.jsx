@@ -69,7 +69,6 @@ Thank you!`;
       message,
     )}`;
     // const whatsappUrl = `https://wa.me/${phoneNumber}`;
-    console.log("WhatsApp URL:", whatsappUrl);
     window.open(whatsappUrl, "_blank");
     clearCart();
   };
